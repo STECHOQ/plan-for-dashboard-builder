@@ -1,0 +1,68 @@
+openapi: 3.0.0
+info:
+  title: Build Service API
+  version: 1.0.0
+paths:
+  /build:
+    post:
+      summary: Triggers a project build
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Project'
+      responses:
+        '200':
+          description: Build successful, returns a zip file
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid project data
+        '500':
+          description: Build failed
+components:
+  schemas:
+    Project:
+      type: object
+      properties:
+        pages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Page'
+        theme:
+          $ref: '#/components/schemas/Theme'
+    Page:
+      type: object
+      properties:
+        name:
+          type: string
+        is_default:
+          type: boolean
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/Component'
+    Component:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        content:
+          type: string
+        grid_position:
+          type: object
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/Component'
+    Theme:
+      type: object
+      properties:
+        background_color:
+          type: string
